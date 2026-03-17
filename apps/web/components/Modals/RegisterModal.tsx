@@ -46,9 +46,8 @@ export function RegisterModal() {
         toast.success("You have successfully signed up! You can now log in.")
         return
       }
-      toast.error("Couldn't create user. The email address may be already in use.")
-    } catch (error) {
-      toast.error(`An error occured during SignUp: ${error}`)
+    } catch (error: any) {
+      toast.error(error.message || "Couldn't create user. Please try again.")
     }
   }
 

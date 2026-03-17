@@ -5,7 +5,19 @@ import bcrypt from 'bcryptjs';
 import { PlatformUser } from "@enterprise-commerce/core/platform/types"
 import openDb from '../db/db';
 
-export const createUser = () => {} // Implement the createUser function
+export const createUser = async (user: PlatformUser): Promise<PlatformUser | null> => {
+  const db = await openDb();
+  const result = await db.run(
+    'INSERT INTO users (email, password) VALUES (?, ?)',
+    user.email,
+    user.password
+  );
+  await db.close();
+  if (result.lastID) {
+    return { ...user, id: result.lastID.toString() };
+  }
+  return null;
+};
 
 export const findUserById = async (id: string): Promise<PlatformUser | null> => {
   const db = await openDb();

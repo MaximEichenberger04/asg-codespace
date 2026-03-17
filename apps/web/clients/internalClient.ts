@@ -4,8 +4,13 @@ import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 
 const registerUser = async (input: PlatformUserCreateInput): Promise<Pick<PlatformUser, "id"> | undefined | null> => {
-  // ToDo: Implement the registerUser function
-  return null
+  try {
+    const { data } = await axios.post('http://localhost:3001/register', input);
+    return data.user.id;
+  } catch (error: any) {
+    console.error('Registration error:', error.response?.data || error.message);
+    throw new Error(error.response?.data?.message || 'Failed to register user');
+  }
 };
 
 const loginUser = async (input: PlatformUserCreateInput) => {
